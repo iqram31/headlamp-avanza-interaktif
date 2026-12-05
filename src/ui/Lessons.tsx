@@ -16,6 +16,13 @@ export function Lessons() {
           </button>
         ))}
       </nav>
+      <select className="lesson-select" value={active} onChange={(e) => setActive(e.target.value)} aria-label="Pilih bab materi">
+        {LESSONS.map((l) => (
+          <option key={l.id} value={l.id}>
+            {l.title}
+          </option>
+        ))}
+      </select>
       <article className="card lesson">
         <h2>{lesson.title}</h2>
         <div className="goal">

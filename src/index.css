@@ -43,7 +43,11 @@ h1, h2, h3 { line-height: 1.25; }
 /* ---------- Layouts ---------- */
 .layout-sim, .layout-diagram { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; padding: 14px; flex: 1; }
 .stage { position: relative; min-height: 560px; height: calc(100vh - 120px); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #0f1722; }
-.stage > canvas, .stage > div:first-child { position: absolute; inset: 0; }
+.stage-3d { position: absolute; inset: 0; }
+.stage-3d > div:first-child { position: absolute; inset: 0; }
+.read-more { display: none; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; background: var(--accent); color: #111; border: none; border-radius: 20px; padding: 8px 14px; font-weight: 600; font-size: 13px; box-shadow: 0 4px 16px #0008; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.lesson-select { display: none; }
+.swipe-hint { display: none; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); padding: 20px; text-align: center; }
 .stage-toolbar { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
 .stage-hint { position: absolute; top: 14px; right: 14px; font-size: 12px; color: var(--muted); background: #0b111acc; padding: 4px 10px; border-radius: 20px; z-index: 2; pointer-events: none; }
@@ -51,12 +55,6 @@ h1, h2, h3 { line-height: 1.25; }
 .sidebar { display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 4px; }
 .page { padding: 14px; max-width: 1100px; margin: 0 auto; width: 100%; }
 .layout-lessons { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 14px; padding: 14px; max-width: 1280px; margin: 0 auto; width: 100%; }
-
-@media (max-width: 1000px) {
-  .layout-sim, .layout-diagram, .layout-lessons { grid-template-columns: 1fr; }
-  .stage { height: 62vh; min-height: 420px; }
-  .sidebar { max-height: none; }
-}
 
 /* ---------- Cards ---------- */
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
@@ -206,3 +204,54 @@ table.log td, table.log th { font-size: 12px; }
 .big-score { font-size: 48px; font-weight: 800; color: var(--accent); }
 
 .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 14px; border-top: 1px solid var(--line); }
+/* ---------- Tablet & HP ---------- */
+@media (max-width: 1000px) {
+  .layout-sim, .layout-diagram, .layout-lessons { grid-template-columns: minmax(0, 1fr); }
+  .layout-sim > *, .layout-diagram > *, .layout-lessons > * { min-width: 0; }
+  /* Panggung 3D: tinggi tetap untuk canvas, status dipindah ke bawahnya */
+  .stage { height: auto; min-height: 0; overflow: visible; border: none; background: transparent; }
+  .stage-3d { position: relative; inset: auto; height: 60vh; min-height: 340px; max-height: 620px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #0f1722; }
+  .stage .statusbar { position: static; }
+  .read-more { display: block; }
+  .sidebar { max-height: none; overflow: visible; padding-right: 0; }
+  .lesson-nav { display: none; }
+  .lesson-select { display: block; font-size: 15px; padding: 10px 12px; }
+  .swipe-hint { display: block; }
+}
+
+@media (max-width: 760px) {
+  .topbar { padding: 8px 10px; gap: 8px; }
+  .brand { width: 100%; }
+  .brand-badge { width: 34px; height: 34px; font-size: 18px; }
+  .brand h1 { font-size: 15px; }
+  .brand p { display: none; }
+  /* Tab menu: satu baris yang bisa digeser */
+  .tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; padding: 7px 10px; font-size: 13.5px; flex: none; }
+  .layout-sim, .layout-diagram, .layout-lessons, .page { padding: 10px; gap: 10px; }
+  .card { padding: 12px; }
+  .stage-3d { height: 56vh; }
+  .stage-toolbar { top: 8px; left: 8px; right: 8px; gap: 4px; }
+  .chip { padding: 4px 9px; font-size: 11.5px; }
+  .stage-hint { top: auto; bottom: 56px; left: 8px; right: 8px; text-align: center; font-size: 11px; border-radius: 10px; }
+  .statusbar { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 6px 8px; }
+  .stat-value { font-size: 12.5px; }
+  .seg-btn { padding: 8px 2px; }
+  .seg-btn small { font-size: 10px; }
+  .dmm-value { font-size: 28px; }
+  .dmm-probes select { min-width: 0; width: 100%; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .viewer { height: 220px; }
+  .lesson { font-size: 14.5px; }
+  .formula { font-size: 14px; }
+  .case-grid { grid-template-columns: 1fr; }
+  .complaint { font-size: 13.5px; }
+  .big-score { font-size: 40px; }
+  .footer { padding: 10px; }
+  /* Target sentuh minimal ±40px */
+  button.mini, .subtab { min-height: 36px; }
+  .fault-list label { padding: 8px; }
+}
+

@@ -65,6 +65,8 @@ export function Schematic({ sim, selected, onSelect }: Props) {
   const lamp = sim.lamps;
 
   return (
+    <>
+    <div className="swipe-hint">↔ Geser diagram ke samping untuk melihat seluruh rangkaian</div>
     <div className="schematic-wrap">
       <svg viewBox="0 0 1000 660" className="schematic" onClick={() => onSelect(null)}>
         <defs>
@@ -217,6 +219,7 @@ export function Schematic({ sim, selected, onSelect }: Props) {
         </span>
       </div>
     </div>
+    </>
   );
 }
 

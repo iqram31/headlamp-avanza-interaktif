@@ -47,7 +47,7 @@ export function InfoPanel({ id, sim, onClose, onSelect }: Props) {
   const faulty = sim.faultyComponents.includes(id);
 
   return (
-    <div className="card info">
+    <div className="card info" id="info-panel">
       <div className="info-head">
         <div>
           <div className="info-cat">{info.category}</div>

@@ -11,6 +11,7 @@ import { Quiz } from './ui/Quiz';
 import { About } from './ui/About';
 import { StatusBar } from './ui/StatusBar';
 import { ErrorBoundary } from './ui/ErrorBoundary';
+import { COMPONENTS } from './content/components';
 
 const CircuitScene = lazy(() => import('./three/CircuitScene').then((m) => ({ default: m.CircuitScene })));
 
@@ -50,7 +51,9 @@ export default function App() {
   const [tab, setTab] = useState<Tab>(init.tab);
   const [input, setInput] = useState<SimInput>(init.input);
   const [selected, setSelected] = useState<ComponentId | null>(init.sel);
-  const [view, setView] = useState({ showLabels: true, showFlow: true, xray: true, highlightFaults: true });
+  // Di layar sempit label 3D default dimatikan agar tidak menutupi model.
+  const [view, setView] = useState(() => ({ showLabels: window.innerWidth > 760, showFlow: true, xray: true, highlightFaults: true }));
+  const isTouch = useMemo(() => window.matchMedia('(pointer: coarse)').matches, []);
 
   const sim = useMemo(() => simulate(input), [input]);
 
@@ -76,26 +79,35 @@ export default function App() {
       {tab === 'sim' && (
         <main className="layout-sim">
           <section className="stage">
-            <ErrorBoundary fallback={<div className="stage-fallback">Tampilan 3D gagal dimuat di perangkat ini. Gunakan tab "Diagram Rangkaian".</div>}>
-              <Suspense fallback={<div className="stage-fallback">Memuat model 3D…</div>}>
-                <CircuitScene
-                  sim={sim}
-                  selected={selected}
-                  onSelect={setSelected}
-                  showLabels={view.showLabels}
-                  showFlow={view.showFlow}
-                  xray={view.xray}
-                  highlightFaults={view.highlightFaults}
-                />
-              </Suspense>
-            </ErrorBoundary>
-            <div className="stage-toolbar">
-              <Toggle label="Label" on={view.showLabels} set={(v) => setView({ ...view, showLabels: v })} />
-              <Toggle label="Animasi arus" on={view.showFlow} set={(v) => setView({ ...view, showFlow: v })} />
-              <Toggle label="X-ray bodi" on={view.xray} set={(v) => setView({ ...view, xray: v })} />
-              <Toggle label="Tandai kerusakan" on={view.highlightFaults} set={(v) => setView({ ...view, highlightFaults: v })} />
+            <div className="stage-3d">
+              <ErrorBoundary fallback={<div className="stage-fallback">Tampilan 3D gagal dimuat di perangkat ini. Gunakan tab "Diagram Rangkaian".</div>}>
+                <Suspense fallback={<div className="stage-fallback">Memuat model 3D…</div>}>
+                  <CircuitScene
+                    sim={sim}
+                    selected={selected}
+                    onSelect={setSelected}
+                    showLabels={view.showLabels}
+                    showFlow={view.showFlow}
+                    xray={view.xray}
+                    highlightFaults={view.highlightFaults}
+                  />
+                </Suspense>
+              </ErrorBoundary>
+              <div className="stage-toolbar">
+                <Toggle label="Label" on={view.showLabels} set={(v) => setView({ ...view, showLabels: v })} />
+                <Toggle label="Animasi arus" on={view.showFlow} set={(v) => setView({ ...view, showFlow: v })} />
+                <Toggle label="X-ray" on={view.xray} set={(v) => setView({ ...view, xray: v })} />
+                <Toggle label="Tandai rusak" on={view.highlightFaults} set={(v) => setView({ ...view, highlightFaults: v })} />
+              </div>
+              <div className="stage-hint">
+                {isTouch ? 'Geser 1 jari = putar · cubit = zoom · ketuk komponen' : 'Seret untuk memutar · scroll untuk zoom · klik komponen untuk penjelasan'}
+              </div>
+              {selected && (
+                <button className="read-more" onClick={() => document.getElementById('info-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+                  📖 Baca penjelasan: {COMPONENTS[selected].name} ↓
+                </button>
+              )}
             </div>
-            <div className="stage-hint">Seret untuk memutar · scroll untuk zoom · klik komponen untuk penjelasan</div>
             <StatusBar sim={sim} />
           </section>
           <aside className="sidebar">

@@ -1,5 +1,5 @@
 import { OrbitControls, useCursor } from '@react-three/drei';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Mesh, MeshBasicMaterial, Vector3 } from 'three';
 import type { ComponentId, SimOutput } from '../sim/types';
@@ -54,17 +54,24 @@ function Ring({ radius, fault = false, selected = false }: { radius: number; fau
 
 function CameraControls({ selected }: { selected: ComponentId | null }) {
   const controls = useRef<React.ComponentRef<typeof OrbitControls>>(null);
-  const moving = useRef(selected !== null);
-  useEffect(() => { moving.current = true; }, [selected]);
+  // Mulai dengan animasi agar kamera menyesuaikan rasio layar sejak awal.
+  const moving = useRef(true);
+  // Layar tegak (HP): bidang pandang horizontal sempit, jadi kamera dimundurkan.
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
+  const zoomOut = aspect < 1.3 ? Math.min(2.3, 1.3 / aspect) : 1;
+  useEffect(() => { moving.current = true; }, [selected, zoomOut]);
   const destination = useMemo(() => {
-    if (!selected) return { aim: new Vector3(...center), eye: new Vector3(...overview) };
+    if (!selected) {
+      const aim = new Vector3(...center);
+      return { aim, eye: new Vector3(...overview).sub(aim).multiplyScalar(zoomOut).add(aim) };
+    }
     const aim = new Vector3(...POSITIONS[selected]);
     const scale = SCALES[selected];
-    const offset = 1.5 + scale * 3.2;
+    const offset = (1.5 + scale * 3.2) * zoomOut;
     const fromCabin = selected === 'meter' || selected === 'comboSwitch';
     const eye = aim.clone().add(new Vector3(offset * 0.49, offset * 0.65, offset * (fromCabin ? -0.85 : 0.85)));
     return { aim, eye };
-  }, [selected]);
+  }, [selected, zoomOut]);
   useFrame(({ camera }, dt) => {
     const orbit = controls.current;
     if (!orbit || !moving.current) return;
