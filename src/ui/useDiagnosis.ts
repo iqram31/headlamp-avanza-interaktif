@@ -14,7 +14,7 @@ const pickRandom = (exclude?: FaultId): Scenario => {
 
 export function useDiagnosis() {
   const [scenario, setScenario] = useState<Scenario | null>(null);
-  const [input, setInput] = useState<SimInput>({ lightSwitch: 'OFF', dimmer: 'LO', batteryVoltage: 12.6, faults: [] });
+  const [input, setInput] = useState<SimInput>({ lightSwitch: 'OFF', dimmer: 'LO', fog: false, batteryVoltage: 12.6, faults: [] });
   const [log, setLog] = useState<LogRow[]>([]);
   const [answer, setAnswer] = useState<FaultId | ''>('');
   const [result, setResult] = useState<boolean | null>(null);
@@ -26,7 +26,7 @@ export function useDiagnosis() {
 
   const start = useCallback((s: Scenario) => {
     setScenario(s);
-    setInput({ lightSwitch: 'OFF', dimmer: 'LO', batteryVoltage: s.batteryVoltage ?? 12.6, faults: [s.fault] });
+    setInput({ lightSwitch: 'OFF', dimmer: 'LO', fog: false, batteryVoltage: s.batteryVoltage ?? 12.6, faults: [s.fault] });
     setLog([]); setAnswer(''); setResult(null); setSelected(null);
   }, []);
   const startRandom = useCallback(() => start(pickRandom(scenario?.fault)), [start, scenario]);

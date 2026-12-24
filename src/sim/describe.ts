@@ -45,6 +45,14 @@ function symptom(sim: SimOutput): string | null {
   return null;
 }
 
+/** Tambahan kalimat bila sakelar lampu kabut ON. */
+function fogNote(sim: SimOutput): string {
+  if (!sim.input.fog) return '';
+  return sim.fog > 0
+    ? ` Lampu kabut ikut menyala (${num(sim.fogCurrent)}\u00a0A) lewat rangkaiannya sendiri.`
+    : ' Sakelar lampu kabut sudah ON, tetapi lampunya menunggu: baru menyala di posisi TAIL atau HEAD.';
+}
+
 function normal(sim: SimOutput): Story {
   const { lightSwitch, dimmer } = sim.input, total = num(sim.totalCurrent, 1);
   if (dimmer === 'FLASH') return {
@@ -68,7 +76,7 @@ export function describe(sim: SimOutput): Story {
   const active = sim.input.faults.filter((f): f is Exclude<FaultId, 'none'> => f !== 'none');
   const sign = symptom(sim);
   if (!active.length) {
-    if (!sign) return normal(sim);
+    if (!sign) { const s = normal(sim); return { ...s, text: s.text + fogNote(sim) }; }
     return { tone: 'warn', title: sign, text: `Tegangan aki berbeban hanya ${num(sim.batteryLoaded)} V. Driver LED mulai mengurangi cahaya di bawah 10,5 V.` };
   }
   if (!sign) {

@@ -5,6 +5,8 @@ const SOURCES: { label: string; url: string; note: string }[] = [
   { label: 'Auto2000: Beda New Avanza dan New Veloz 2019', url: 'https://auto2000.co.id/berita-dan-tips/harga-tidak-naik-ini-beda-toyota-new-avanza-dan-new-veloz-2019', note: 'Headlamp LED pada semua varian.' },
   { label: 'Auto2000: Jenis soket lampu Avanza', url: 'https://auto2000.co.id/berita-dan-tips/jenis-soket-lampu-mobil-avanza', note: 'Kode bohlam umum Avanza (generasi sebelum LED).' },
   { label: 'Auto2000: Cara baca kode sekring mobil', url: 'https://auto2000.co.id/berita-dan-tips/cara-baca-kode-sekring-mobil', note: 'Kode H-LP LH / H-LP RH pada Avanza generasi kedua.' },
+  { label: 'Auto2000: Fungsi lampu kabut di New Avanza', url: 'https://auto2000.co.id/berita-dan-tips/jangan-sepelekan-fungsi-lampu-kabut-di-new-avanza', note: 'New Avanza 2019 dilengkapi lampu kabut untuk hujan dan kabut.' },
+  { label: 'Kumparan: Fungsi utama lampu kabut mobil', url: 'https://kumparan.com/kumparanoto/jangan-salah-kaprah-ini-fungsi-utama-lampu-kabut-mobil-1sBgQKiqjis', note: 'Kapan lampu kabut sebaiknya dipakai dan dimatikan.' },
   { label: 'fuseandrelay.com: Sekring Toyota Avanza', url: 'https://fuseandrelay.com/toyota/avanza.html', note: 'H-LP LH/RH 10 A, HEAD 10 A, TAIL 10 A (varian kotak sekring berbeda per tahun).' },
   { label: 'Otodriver: Harga lampu Xenia facelift (2019)', url: 'https://otodriver.com/berita/2019/harga-lampu-xenia-facelift-sentuh-jutaan-rupiah-harbggifiah', note: 'LED harus diganti satu set assy, ±Rp 2 juta per sisi.' },
   { label: 'Buku pedoman pemilik Toyota Avanza (ManualsLib)', url: 'https://www.manualslib.com/manual/1909668/Toyota-Avanza.html?page=293', note: 'Headlight tipe LED diganti oleh diler Toyota.' },
@@ -33,6 +35,7 @@ export function AboutBody() {
         <li>
           <b>Disederhanakan untuk pembelajaran:</b> susunan pin konektor headlamp (model 5 pin), kode warna kabel, nilai arus LED, tegangan tarik relay,
           batas kerja driver LED, dan topologi sakelar sisi massa (ground-side switching) mengikuti arsitektur umum Toyota.
+          Lampu kabut hanya disimulasikan sakelar, syarat menyala (pola umum Toyota), dan sorotnya; kabel, relay, dan sekringnya tidak digambar.
         </li>
         <li>
           <b>Tata letak 3D bersifat ilustrasi:</b> posisi aki, kotak sekring, jalur kabel, dan titik massa disederhanakan, dan beberapa komponen diperbesar

@@ -26,7 +26,7 @@ type Panel = 'komponen' | 'rusak' | 'ukur' | 'tampilan';
 
 export function TvSim({ active }: { active: boolean }) {
   const lab = useLab();
-  const { sim, input, setInput, flash, bench, patchBench, closeBench, openBench, tour, step, goTour, selected, select, roaming, setTab } = lab;
+  const { sim, input, setInput, flash, bench, patchBench, closeBench, openBench, tour, step, goTour, selected, select, roaming, setTab, view, setView } = lab;
   const [panel, setPanel] = useState<Panel | null>(null);
   const [cam, setCam] = useState(false);
   const zoom = useRef(0), handle = useRef<CameraHandle | null>(null), dock = useRef<HTMLDivElement>(null);
@@ -63,6 +63,8 @@ export function TvSim({ active }: { active: boolean }) {
   }, cam && active);
 
   const inset = useMemo<Inset>(() => ({ top: 0.11, bottom: bench ? 0.2 : side ? 0.26 : 0.22, right: side ? 0.355 : touring || bench ? 0 : 0.1, left: touring ? 0.38 : bench ? 0.3 : 0 }), [bench, side, touring]);
+  // di sudut pandang awal lampu kabut tertutup keterangan, jadi kamera pindah ke depan mobil
+  const toggleFog = () => { if (!input.fog && view === 'rangkaian' && !selected) setView('depan'); setInput((p) => ({ ...p, fog: !p.fog })); };
   const open = (p: Panel) => { setPanel(panel === p ? null : p); };
   const parts = bench && selected ? partList(selected, sim) : [];
   const part = bench && selected && bench.part !== null ? partsOf(selected)[bench.part] : null;
@@ -93,7 +95,7 @@ export function TvSim({ active }: { active: boolean }) {
       {!side && !touring && <Stats sim={sim} left={!!bench} />}
       {cam && <div className="tv-hint">Panah untuk memutar, OK untuk mendekat, Kembali bila selesai</div>}
 
-      <div className={touring ? 'tv-dock solo' : 'tv-dock'} ref={dock}>
+      <div className={touring ? 'tv-dock solo' : bench ? 'tv-dock' : 'tv-dock wide'} ref={dock}>
         {touring ? (
           <div className="tv-acts" data-group>
             <DockButton icon="prev" label="Sebelumnya" disabled={tour === 0} onClick={() => goTour(tour! - 1)} />
@@ -105,7 +107,7 @@ export function TvSim({ active }: { active: boolean }) {
           </div>
         ) : (
           <>
-            <SwitchPad input={input} setInput={setInput} flash={flash} />
+            <SwitchPad input={input} setInput={setInput} flash={flash} fog={bench ? undefined : { level: sim.fog, toggle: toggleFog }} />
             {bench ? (
               <div className="tv-acts" data-group>
                 <DockButton icon="prev" label="Sebelumnya" onClick={() => turn(-1)} />

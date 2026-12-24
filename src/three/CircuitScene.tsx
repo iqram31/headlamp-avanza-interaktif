@@ -145,6 +145,7 @@ function CarScene(p: CircuitSceneProps) {
       add(id, id.startsWith('ground') ? 6 : 2);
     }
     if (p.showLabels && !tour && !nearBox && !p.selected && p.view !== 'sorot' && (p.xray || p.hood)) list.push({ key: 'box', text: 'Kotak Sekring & Relay', at: V([0.49, 0.905, -0.3]), tone: 'group', order: 1 });
+    if (p.showLabels && p.sim.input.fog && !tour && !nearBox && !p.selected && p.view !== 'sorot') list.push({ key: 'fog', text: 'Lampu Kabut', at: V([world.fog.at.x, world.fog.at.y + 0.045, world.fog.at.z]), order: 1 });
     if (wire) {
       const w = WIRE_BY_ID[wire.id], s = p.sim.wires[wire.id];
       list.push({ key: 'wire', text: w.label, sub: `${nf(s.voltage, 2)} V · ${nf(s.current, 2)} A · kabel ${w.color}`, at: wire.at, tone: 'wire', order: -1 });

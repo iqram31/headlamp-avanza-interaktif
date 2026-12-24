@@ -7,13 +7,14 @@ import type { Library, PartData } from '../kit/assets';
 import { material } from '../kit/materials';
 import type { Quality } from '../kit/quality';
 import { BOX, COMPONENT_IDS, IN_BOX, LAMP } from '../layout';
+import { FOG_PARTS, FogLamps, HALOGEN, fogHousing } from './fog';
 import { GhostGroup } from './ghost';
 import { Harness } from './harness';
 import { LightField } from './light';
 import { Unit, makeFuseBox, makeUnit, place } from './units';
 import type { LampUnit } from './lamp';
 
-const SHELL = ['hood', 'bumperFront', 'fender', 'bumperCheek', 'frontTrim', 'grille', 'fogLamp', 'fogLens'];
+const SHELL = ['hood', 'bumperFront', 'fender', 'bumperCheek', 'frontTrim', 'grille', 'fogLamp'];
 const BAY = ['bayStructure', 'radiator', 'engine', 'bayParts'];
 const CABIN = ['dashboard'];
 const WHEELS: [number, number, number][] = [[0.715, 0, 0], [-0.715, 0, Math.PI], [0.715, -2.655, 0], [-0.715, -2.655, Math.PI]];
@@ -47,6 +48,7 @@ export class World {
   readonly units = new Map<ComponentId, Unit & { lamp?: LampUnit }>();
   readonly harness: Harness;
   readonly light: LightField;
+  readonly fog: FogLamps;
   /** Kecerahan studio 0..1, dibaca oleh panggung untuk cahaya lingkungan. */
   room = 1;
   private readonly shell: GhostGroup;
@@ -57,18 +59,19 @@ export class World {
   private readonly plugs: THREE.Group[] = [];
   private readonly flares: THREE.Sprite[] = [];
   private readonly mirror: THREE.Group | null = null;
+  private readonly fogTwin: THREE.Object3D;
   private hoodAngle = 0; private lid = 0; private wall = 0; private first = true; private loose = 0;
   private readonly v = new THREE.Vector3();
 
   constructor(lib: Library, q: Quality) {
-    const car = lib.car, pick = (names: string[]) => names.map((n) => car.get(n)).filter((p): p is PartData => !!p);
+    const car = lib.car, pick = (names: string[]) => names.map((n) => car.get(n)).filter((p): p is PartData => !!p).map((p) => (p.name === 'fogLamp' ? fogHousing(p) : p));
     this.shell = new GhostGroup(pick(SHELL), { rim: '#6db4dd', body: '#0d2233', fill: 0.1 }, ['hood']);
     this.bay = new GhostGroup(pick(BAY), { rim: '#33566f', body: '#0b1a26', fill: 0.09 });
     this.cabin = new GhostGroup(pick(CABIN), { rim: '#4a86ab', body: '#0b1a26', fill: 0.1 });
     this.wheelhouse = new GhostGroup(pick(['steering', 'seats']), { rim: '#4a86ab', body: '#0b1a26', fill: 0.08 });
     this.root.add(this.shell.root, this.bay.root, this.cabin.root, this.wheelhouse.root);
 
-    const hiddenSet = new Set([...SHELL, ...BAY, ...CABIN, 'steering', 'seats']);
+    const hiddenSet = new Set([...SHELL, ...BAY, ...CABIN, ...FOG_PARTS, 'steering', 'seats']);
     const fixed = new THREE.Group();
     for (const [mat, geo] of mergeByMaterial([...car.values()].filter((p) => !hiddenSet.has(p.name)))) {
       const m = new THREE.Mesh(geo, material(mat));
@@ -98,7 +101,9 @@ export class World {
 
     this.harness = new Harness(...q.tube);
     this.root.add(this.harness.root);
-    this.light = new LightField(q.name === 'hemat' ? 5 : 9, q.mirror);
+    this.fog = new FogLamps(FOG_PARTS.map((n) => car.get(n)).filter((p): p is PartData => !!p));
+    this.root.add(this.fog.root);
+    this.light = new LightField(q.name === 'hemat' ? 5 : 9, q.mirror, this.fog.at);
     this.root.add(this.light.root);
 
     // silau di depan lensa
@@ -108,7 +113,13 @@ export class World {
       f.position.set(s * (at[0] + 0.004), at[1], at[2] + 0.012); f.renderOrder = 10; f.raycast = () => {};
       this.flares.push(f); this.root.add(f);
     }
+    for (const s of [1, -1]) {
+      const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: HALOGEN }));
+      f.position.set(s * this.fog.at.x, this.fog.at.y, this.fog.at.z + 0.012); f.renderOrder = 10; f.raycast = () => {};
+      this.flares.push(f); this.root.add(f);
+    }
 
+    this.fogTwin = this.fog.root.clone();
     if (q.mirror) this.mirror = this.makeMirror(fixed);
   }
 
@@ -117,7 +128,7 @@ export class World {
     const g = new THREE.Group();
     g.scale.y = -1;
     g.add(fixed.clone());
-    g.add(this.shell.twin(), this.bay.twin());
+    g.add(this.shell.twin(), this.bay.twin(), this.fogTwin);
     for (const id of ['headlampLh', 'headlampRh'] as const) g.add(this.units.get(id)!.root.clone());
     g.traverse((o) => { o.renderOrder -= 30; });
     this.root.add(g);
@@ -148,13 +159,18 @@ export class World {
       if (u.lamp) glow = Math.max(glow, u.lamp.low, u.lamp.high, u.lamp.tail * 0.35);
     }
     const L = this.units.get('headlampLh')!.lamp!, R = this.units.get('headlampRh')!.lamp!;
+    this.fog.update(s.sim.fog, dt, camera);
+    this.fogTwin.visible = this.shell.solid.visible; // tanpa bemper, pantulannya tampak melayang di lantai
+    glow = Math.max(glow, this.fog.level * 0.6);
     this.light.power.set(L.low, L.high, R.low, R.high);
+    this.light.fog.value = this.fog.level;
     this.wall = damp(this.wall, s.wall ? 1 : 0, 4, dt);
     this.room = damp(this.room, s.wall ? 0.34 : 1 - 0.42 * glow, 3.2, dt);
 
     // silau mengikuti sudut pandang terhadap sumbu sorot
-    [L.low, L.high, R.low, R.high].forEach((p, i) => {
-      const f = this.flares[i], hi = i % 2 === 1;
+    const F = this.fog.level * 0.8;
+    [L.low, L.high, R.low, R.high, F, F].forEach((p, i) => {
+      const f = this.flares[i], hi = i < 4 && i % 2 === 1;
       f.getWorldPosition(this.v).sub(camera.position);
       const d = this.v.length(), face = Math.max(0, -this.v.z / d), up = this.v.y / d;
       const aim = hi ? Math.pow(face, 5) : Math.pow(face, 2.2) * (up > 0.02 ? 1 : 0.75);

@@ -86,7 +86,7 @@ h1, h2, h3 { line-height: 1.25; }
 .view-row > * { pointer-events: auto; }
 .layer-row { position: absolute; z-index: 2; top: 0.7rem; right: 0.7rem; display: grid; gap: 0.35rem; justify-items: stretch; }
 .layer-row .chip { text-align: left; }
-.stage-hint { position: absolute; z-index: 1; right: 0.8rem; bottom: 0.7rem; font-size: 0.75rem; color: var(--muted); pointer-events: none; }
+.stage-hint { position: absolute; z-index: 1; right: 0.8rem; bottom: 0.7rem; font-size: 0.75rem; color: #c3cede; text-shadow: 0 0 3px #04080f, 0 0 8px #04080f, 0 1px 2px #04080f; pointer-events: none; }
 .chip { background: #0a111be0; border: 1px solid var(--line); border-radius: 0.55rem; padding: 0.32rem 0.7rem; font-size: 0.8rem; color: #c3d0e0; white-space: nowrap; }
 .chip:hover { border-color: #4a6186; color: var(--text); }
 .chip.on { color: #14100a; background: var(--accent); border-color: var(--accent); font-weight: 600; }
@@ -153,6 +153,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .ctrl-label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; }
 .ctrl-label b { color: var(--text); }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+.seg.two { grid-template-columns: repeat(2, 1fr); }
 .seg-btn { background: var(--panel-2); border: 1px solid var(--line); border-radius: 0.55rem; padding: 0.5rem 0.25rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; user-select: none; -webkit-user-select: none; touch-action: none; }
 .seg-btn small { font-weight: 400; font-size: 0.72rem; color: var(--muted); }
 .seg-btn:hover { border-color: #4a6186; }

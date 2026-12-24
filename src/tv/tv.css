@@ -56,8 +56,11 @@ html[data-input='keys'] .tv .sch-comp:focus { outline: none; }
 /* ---------- Bilah kendali ---------- */
 .tv-dock { position: absolute; left: 2.4rem; right: 2.4rem; bottom: 1.6rem; height: 6.4rem; display: grid; grid-template-columns: auto auto 1fr; gap: 1.5rem; align-items: end; }
 .tv-dock.solo { grid-template-columns: minmax(0, 58rem); }
+.tv-dock.wide { grid-template-columns: auto auto auto 1fr; gap: 1.1rem; }
 .tv-pad > span { display: block; font-size: 0.88rem; color: #b5c4d7; margin-bottom: 0.3rem; }
 .tv-pad > div { display: grid; grid-template-columns: repeat(3, 5.1rem); gap: 0.3rem; }
+.tv-pad.one > div { grid-template-columns: 5rem; }
+.tv-dock.wide .tv-pad:not(.one) > div { grid-template-columns: repeat(3, 4.7rem); }
 .tv-pad button { height: 4.6rem; border: 0.12rem solid #2b3c57; border-radius: 0.8rem; background: #121d2cee; color: #dbe5f1; }
 .tv-pad b { display: block; font-size: 1.15rem; line-height: 1.25; }
 .tv-pad small { font-size: 0.85rem; color: #a9b9cd; }

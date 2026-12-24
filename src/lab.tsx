@@ -69,6 +69,7 @@ function fromUrl() {
   const input: SimInput = {
     lightSwitch: ls === 'TAIL' || ls === 'HEAD' ? ls : 'OFF',
     dimmer: dim === 'HI' || dim === 'FLASH' ? dim : 'LO',
+    fog: q.get('fog') === '1',
     batteryVoltage: v >= 10 && v <= 14.5 ? v : DEFAULT_INPUT.batteryVoltage,
     faults: (q.get('f') ?? '').split(',').filter((f): f is FaultId => FAULTS.some((x) => x.id === f)),
   };
@@ -149,6 +150,7 @@ export function LabProvider({ children }: { children: ReactNode }) {
     else {
       if (input.lightSwitch !== 'OFF') q.set('ls', input.lightSwitch);
       if (input.dimmer !== 'LO') q.set('dim', input.dimmer);
+      if (input.fog) q.set('fog', '1');
       if (input.batteryVoltage !== DEFAULT_INPUT.batteryVoltage) q.set('v', input.batteryVoltage.toFixed(1));
       if (input.faults.length) q.set('f', input.faults.join(','));
       if (selected) q.set('sel', selected); else if (view !== 'rangkaian') q.set('view', view);

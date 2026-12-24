@@ -42,6 +42,7 @@ Tombol **Salin tautan** menyimpan keadaan simulasi di alamat halaman, misalnya
 | --- | --- |
 | `tab` | `sim`, `diagram`, `lab`, `materi`, `kuis`, `tentang` |
 | `ls`, `dim` | Sakelar lampu `OFF`/`TAIL`/`HEAD`, dimmer `LO`/`HI`/`FLASH` |
+| `fog` | `1` menyalakan sakelar lampu kabut (menyala di posisi `TAIL` atau `HEAD`) |
 | `v`, `f` | Tegangan aki, daftar gangguan dipisah koma |
 | `sel`, `urai` | Komponen terpilih; `urai=1` membongkarnya |
 | `view` | `rangkaian`, `depan`, `mesin`, `kotak`, `kabin`, `sorot` |
@@ -81,6 +82,7 @@ tools/assets/  pembuat model 3D: bentuk ditulis sebagai kode, hasilnya berkas GL
   terpisah, sekring HEAD dan TAIL 10 A, relay HEAD, serta penggantian LED per rakitan (assy).
 - **Disederhanakan untuk pembelajaran:** susunan pin konektor (model 5 pin), kode warna kabel, nilai arus LED,
   tegangan tarik relay, batas kerja driver LED, dan topologi sakelar sisi massa yang mengikuti arsitektur umum Toyota.
+  Lampu kabut hanya disimulasikan sakelar, syarat menyala (pola umum Toyota), dan sorotnya; rangkaiannya tidak digambar di diagram.
 - **Ilustrasi:** posisi komponen dan jalur kabel di model 3D disederhanakan, beberapa komponen diperbesar, dan pola sorot
   bukan hasil ukur fotometri. Bentuk bodi bukan replika resmi. Proyek ini tidak berafiliasi dengan Toyota.
 - Untuk pekerjaan nyata, gunakan buku pedoman reparasi dan **EWD resmi Toyota** sesuai nomor rangka.

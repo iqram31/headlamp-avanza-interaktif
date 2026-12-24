@@ -10,6 +10,8 @@ interface Props {
   sim: SimOutput;
   /** Sembunyikan panel gangguan (dipakai di Lab Diagnosis). */
   hideFaults?: boolean;
+  /** Tampilkan sakelar lampu kabut (hanya berguna bila model 3D terlihat). */
+  fog?: boolean;
 }
 
 const SWITCH_POS: { id: LightSwitchPos; label: string; desc: string }[] = [
@@ -18,8 +20,10 @@ const SWITCH_POS: { id: LightSwitchPos; label: string; desc: string }[] = [
   { id: 'HEAD', label: 'HEAD', desc: 'Lampu utama + senja' },
 ];
 
-export function ControlPanel({ input, setInput, sim, hideFaults }: Props) {
+export function ControlPanel({ input, setInput, sim, hideFaults, fog }: Props) {
   const beforeFlash = useRef<DimmerPos>('LO');
+  const fogNote = sim.fog > 0 ? 'Menyala' : !input.fog ? 'Lampu kabut' : input.lightSwitch === 'OFF' ? 'Menunggu TAIL/HEAD' : 'Sinyal TAIL tidak ada';
+  const setFog = (on: boolean) => setInput((p) => ({ ...p, fog: on }));
 
   const setSwitch = (lightSwitch: LightSwitchPos) => setInput((p) => ({ ...p, lightSwitch }));
   const setDimmer = (dimmer: DimmerPos) => setInput((p) => ({ ...p, dimmer }));
@@ -46,6 +50,16 @@ export function ControlPanel({ input, setInput, sim, hideFaults }: Props) {
           ))}
         </div>
       </div>
+
+      {fog && (
+        <div className="ctrl-group">
+          <div className="ctrl-label">Sakelar lampu kabut (menyala di posisi TAIL atau HEAD)</div>
+          <div className="seg two">
+            <button className={input.fog ? 'seg-btn' : 'seg-btn active'} aria-pressed={!input.fog} onClick={() => setFog(false)}>OFF<small>Mati</small></button>
+            <button className={input.fog ? 'seg-btn active' : 'seg-btn'} aria-pressed={input.fog} onClick={() => setFog(true)}>ON<small>{fogNote}</small></button>
+          </div>
+        </div>
+      )}
 
       <div className="ctrl-group">
         <div className="ctrl-label">Sakelar dimmer (tuas maju/mundur)</div>

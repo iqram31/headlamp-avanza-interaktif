@@ -92,7 +92,7 @@ function Desk() {
             {selected && <button type="button" className="read-more" onClick={() => document.getElementById('info-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Baca penjelasan {COMPONENTS[selected].name} <Icon name="down" /></button>}
           </section>
           <aside className="sidebar">
-            <ControlPanel input={input} setInput={setInput} sim={sim} />
+            <ControlPanel input={input} setInput={setInput} sim={sim} fog />
             <InfoPanel id={selected} sim={sim} onClose={() => select(null)} onSelect={select} />
             <Multimeter sim={sim} onLocate={select} />
           </aside>

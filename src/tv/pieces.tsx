@@ -9,7 +9,8 @@ import type { IconName } from '../ui/icons';
 const SWITCH: [LightSwitchPos, string][] = [['OFF', 'Mati'], ['TAIL', 'Senja'], ['HEAD', 'Utama']];
 const DIMMER: [DimmerPos, string][] = [['LO', 'Dekat'], ['HI', 'Jauh'], ['FLASH', 'Isyarat']];
 
-export function SwitchPad({ input, setInput, flash }: { input: SimInput; setInput: (fn: (p: SimInput) => SimInput) => void; flash: () => void }) {
+/** `fog`: sakelar lampu kabut; diisi hanya di layar yang menampilkan modelnya. */
+export function SwitchPad({ input, setInput, flash, fog }: { input: SimInput; setInput: (fn: (p: SimInput) => SimInput) => void; flash: () => void; fog?: { level: number; toggle: () => void } }) {
   return (
     <>
       <div className="tv-pad">
@@ -18,6 +19,14 @@ export function SwitchPad({ input, setInput, flash }: { input: SimInput; setInpu
           {SWITCH.map(([id, note]) => <button key={id} type="button" aria-pressed={input.lightSwitch === id} data-current={input.lightSwitch === id} onClick={() => setInput((p) => ({ ...p, lightSwitch: id }))}><b>{id}</b><small>{note}</small></button>)}
         </div>
       </div>
+      {fog && (
+        <div className="tv-pad one">
+          <span>Lampu kabut</span>
+          <div data-group>
+            <button type="button" aria-pressed={input.fog} onClick={fog.toggle}><b>FOG</b><small>{fog.level > 0 ? 'Menyala' : input.fog ? 'Menunggu' : 'Mati'}</small></button>
+          </div>
+        </div>
+      )}
       <div className="tv-pad blue">
         <span>Dimmer</span>
         <div data-group>
@@ -43,6 +52,7 @@ export function Stats({ sim, left }: { sim: SimOutput; left?: boolean }) {
       {row('Relay HEAD', sim.relayHeadOn ? 'Menutup' : 'Terbuka', sim.relayHeadOn)}
       {row('Relay TAIL', sim.relayTailOn ? 'Menutup' : 'Terbuka', sim.relayTailOn)}
       {row('Indikator HI', sim.highIndicator ? 'Menyala' : 'Mati', sim.highIndicator, true)}
+      {sim.input.fog && row('Lampu kabut', sim.fog > 0 ? 'Menyala' : 'Menunggu', sim.fog > 0)}
       {row('Arus total', `${num(sim.totalCurrent, 1)} A`, sim.totalCurrent > 0.01)}
       {row('Tegangan aki', `${num(sim.batteryLoaded, 1)} V`, sim.batteryLoaded > 11.9)}
     </ul>

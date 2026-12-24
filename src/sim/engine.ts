@@ -15,6 +15,7 @@ export const PARAMS = {
   currentHigh: 2.1, // A per sisi — lampu jauh LED (≈ 28 W)
   currentPosition: 0.25, // A per sisi — lampu senja LED
   currentSelector: 0.02, // A — arus sinyal pemilih HL/HU per sisi
+  currentFog: 1.6, // A per sisi — lampu kabut halogen (≈ 19 W)
   currentIndicator: 0.08, // A — indikator lampu jauh di meter
   batteryRint: 0.02, // Ω — tahanan dalam aki sehat
   batteryRintWeak: 0.35, // Ω — tahanan dalam aki lemah
@@ -46,12 +47,17 @@ function ledBrightness(v: number): number {
   return 0.35 + (0.65 * (v - PARAMS.ledDriverMin)) / (PARAMS.ledDriverFull - PARAMS.ledDriverMin);
 }
 
+/** Halogen tidak punya driver: cahayanya langsung turun tajam begitu tegangan turun. */
+const halogenBrightness = (v: number): number => Math.min(1, Math.pow(Math.max(0, v) / 12.4, 3.4));
+
 interface Pass {
   wires: Record<WireId, WireState>;
   lamps: { lh: LampState; rh: LampState };
   relayHeadOn: boolean;
   relayTailOn: boolean;
   highIndicator: boolean;
+  fog: number;
+  fogCurrent: number;
   total: number;
 }
 
@@ -149,11 +155,16 @@ function onePass(input: SimInput, vBus: number, has: (f: FaultId) => boolean): P
   const highIndicator = vHeadOut > 0 && huGrounded;
   const iInd = highIndicator ? PARAMS.currentIndicator : 0;
 
+  // Lampu kabut: relay FOG mengambil sinyal dari jalur TAIL dan dibumikan sakelarnya sendiri; bebannya langsung dari aki.
+  const fogOn = input.fog && vTailFused >= PARAMS.relayPullIn;
+  const fog = fogOn ? halogenBrightness(vBus) : 0;
+  const iFog = fogOn ? 2 * PARAMS.currentFog * Math.pow(vBus / 12.4, 0.55) : 0; // hambatan filamen naik bersama suhunya
+
   const iHeadLoad = L.iPlus + R.iPlus + iInd;
   const iTailLoad = L.iPos + R.iPos;
   const iCoils = headCoilCurrent + tailCoilCurrent;
   const iSelectors = L.iHL + R.iHL + L.iHU + R.iHU;
-  const total = iHeadLoad + iTailLoad + iCoils + iSelectors;
+  const total = iHeadLoad + iTailLoad + iCoils + iSelectors + iFog;
 
   set('bat_fl', vBus, total);
   set('bat_ground', 0, total);
@@ -184,7 +195,7 @@ function onePass(input: SimInput, vBus: number, has: (f: FaultId) => boolean): P
   set('lampLh_ground', L.groundDrop, L.groundCurrent);
   set('lampRh_ground', R.groundDrop, R.groundCurrent);
 
-  return { wires: w, lamps: { lh: L.lamp, rh: R.lamp }, relayHeadOn, relayTailOn, highIndicator, total };
+  return { wires: w, lamps: { lh: L.lamp, rh: R.lamp }, relayHeadOn, relayTailOn, highIndicator, fog, fogCurrent: iFog, total };
 }
 
 export function simulate(input: SimInput): SimOutput {
@@ -217,6 +228,8 @@ export function simulate(input: SimInput): SimOutput {
       fuseHlpRh: has('fuseHlpRhBlown') ? 'blown' : 'ok',
     },
     highIndicator: pass.highIndicator,
+    fog: pass.fog,
+    fogCurrent: pass.fogCurrent,
     totalCurrent: pass.total,
     batteryLoaded: vLoaded,
     faultyComponents,
@@ -284,4 +297,4 @@ export function measure(sim: SimOutput, tpId: string): number {
   }
 }
 
-export const DEFAULT_INPUT: SimInput = { lightSwitch: 'OFF', dimmer: 'LO', batteryVoltage: 12.6, faults: [] };
+export const DEFAULT_INPUT: SimInput = { lightSwitch: 'OFF', dimmer: 'LO', fog: false, batteryVoltage: 12.6, faults: [] };

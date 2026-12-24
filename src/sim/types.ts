@@ -75,6 +75,8 @@ export type FaultId =
 export interface SimInput {
   lightSwitch: LightSwitchPos;
   dimmer: DimmerPos;
+  /** Sakelar lampu kabut. Lampunya baru menyala bila jalur TAIL juga bertegangan. */
+  fog: boolean;
   /** Tegangan terminal aki saat tanpa beban, volt (10.0 – 14.5). 14.2 ≈ mesin hidup. */
   batteryVoltage: number;
   faults: FaultId[];
@@ -108,6 +110,10 @@ export interface SimOutput {
   relayTailOn: boolean;
   fuses: Record<'fuseHead' | 'fuseTail' | 'fuseHlpLh' | 'fuseHlpRh' | 'fusibleLink', FuseState>;
   highIndicator: boolean;
+  /** Kecerahan lampu kabut 0..1. Rangkaiannya terpisah dari headlamp dan tidak digambar di diagram. */
+  fog: number;
+  /** Arus kedua lampu kabut, ampere (sudah termasuk di totalCurrent). */
+  fogCurrent: number;
   /** Total arus yang ditarik dari aki, ampere. */
   totalCurrent: number;
   /** Tegangan terminal aki saat berbeban, volt. */
