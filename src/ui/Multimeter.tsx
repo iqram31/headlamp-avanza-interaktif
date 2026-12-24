@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { num } from '../sim/describe';
+import { Icon } from './icons';
 import { TEST_POINTS, measure } from '../sim/engine';
 import type { ComponentId, SimOutput } from '../sim/types';
 
@@ -15,11 +17,11 @@ export function Multimeter({ sim, onLocate, onMeasure }: Props) {
 
   return (
     <div className="card">
-      <h2 className="card-title">📟 Multimeter Digital</h2>
+      <h2 className="card-title"><Icon name="meter" /> Multimeter Digital</h2>
       <div className="dmm">
         <div className="dmm-screen" aria-live="polite">
           <span className="dmm-mode">V DC</span>
-          <span className="dmm-value">{value.toFixed(2)}</span>
+          <span className="dmm-value">{num(value, 2)}</span>
           <span className="dmm-unit">V</span>
         </div>
         <div className="dmm-probes">
@@ -46,12 +48,12 @@ export function Multimeter({ sim, onLocate, onMeasure }: Props) {
         <div className="preset-row">
           {onLocate && (
             <button className="mini" onClick={() => onLocate(point.componentId)}>
-              📍 Tunjukkan komponen
+              <Icon name="pin" /> Tunjukkan komponen
             </button>
           )}
           {onMeasure && (
             <button className="mini primary" onClick={() => onMeasure(tp, value)}>
-              📝 Catat hasil ukur
+              <Icon name="note" /> Catat hasil ukur
             </button>
           )}
         </div>

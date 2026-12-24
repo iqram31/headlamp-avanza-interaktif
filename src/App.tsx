@@ -1,119 +1,100 @@
-import { Suspense, lazy, useMemo, useState } from 'react';
-import { simulate, DEFAULT_INPUT } from './sim/engine';
-import type { ComponentId, SimInput } from './sim/types';
-import { ControlPanel } from './ui/ControlPanel';
-import { InfoPanel } from './ui/InfoPanel';
-import { Schematic } from './ui/Schematic';
-import { Multimeter } from './ui/Multimeter';
-import { DiagnosisLab } from './ui/DiagnosisLab';
-import { Lessons } from './ui/Lessons';
-import { Quiz } from './ui/Quiz';
-import { About } from './ui/About';
-import { StatusBar } from './ui/StatusBar';
-import { ErrorBoundary } from './ui/ErrorBoundary';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { COMPONENTS } from './content/components';
+import { LabProvider, TABS, useLab } from './lab';
+import { describe } from './sim/describe';
+import type { Inset } from './three/world/rig';
+import { About } from './ui/About';
+import { BenchBar, BenchHead } from './ui/BenchBar';
+import { ControlPanel } from './ui/ControlPanel';
+import { DiagnosisLab } from './ui/DiagnosisLab';
+import { InfoPanel } from './ui/InfoPanel';
+import { Lessons } from './ui/Lessons';
+import { Multimeter } from './ui/Multimeter';
+import { Quiz } from './ui/Quiz';
+import { Schematic } from './ui/Schematic';
+import { CopyLink, LayerPicker, ViewPicker } from './ui/StageTools';
+import { StageView } from './ui/StageView';
+import { StatusBar } from './ui/StatusBar';
+import { TourCard } from './ui/TourCard';
+import { Icon } from './ui/icons';
 
-const CircuitScene = lazy(() => import('./three/CircuitScene').then((m) => ({ default: m.CircuitScene })));
-
-type Tab = 'sim' | 'diagram' | 'lab' | 'materi' | 'kuis' | 'tentang';
-
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: 'sim', label: 'Simulasi 3D', icon: '🧊' },
-  { id: 'diagram', label: 'Diagram Rangkaian', icon: '📐' },
-  { id: 'lab', label: 'Lab Diagnosis', icon: '🔧' },
-  { id: 'materi', label: 'Materi', icon: '📘' },
-  { id: 'kuis', label: 'Kuis', icon: '✅' },
-  { id: 'tentang', label: 'Tentang & Sumber', icon: 'ℹ️' },
-];
-
-/**
- * Kondisi awal dari URL, mis. ?tab=diagram&ls=HEAD&dim=HI&v=12.4&f=groundLhCorroded&sel=relayHead
- * Guru dapat membagikan tautan yang langsung membuka kondisi tertentu.
- */
-function fromUrl() {
-  const q = new URLSearchParams(window.location.search);
-  const ls = q.get('ls');
-  const dim = q.get('dim');
-  const v = Number(q.get('v'));
-  const input: SimInput = {
-    lightSwitch: ls === 'TAIL' || ls === 'HEAD' ? ls : 'OFF',
-    dimmer: dim === 'HI' || dim === 'FLASH' ? dim : 'LO',
-    batteryVoltage: v >= 10 && v <= 14.5 ? v : DEFAULT_INPUT.batteryVoltage,
-    faults: (q.get('f')?.split(',').filter(Boolean) ?? []) as SimInput['faults'],
-  };
-  const tab = (TABS.find((t) => t.id === q.get('tab'))?.id ?? 'sim') as Tab;
-  const sel = q.get('sel') as ComponentId | null;
-  return { input, tab, sel };
-}
+const TvApp = lazy(() => import('./tv/TvApp'));
 
 export default function App() {
-  const init = useMemo(fromUrl, []);
-  const [tab, setTab] = useState<Tab>(init.tab);
-  const [input, setInput] = useState<SimInput>(init.input);
-  const [selected, setSelected] = useState<ComponentId | null>(init.sel);
-  // Di layar sempit label 3D default dimatikan agar tidak menutupi model.
-  const [view, setView] = useState(() => ({ showLabels: window.innerWidth > 760, showFlow: true, xray: true, highlightFaults: true }));
-  const isTouch = useMemo(() => window.matchMedia('(pointer: coarse)').matches, []);
+  return <LabProvider><Shell /></LabProvider>;
+}
 
-  const sim = useMemo(() => simulate(input), [input]);
+function Shell() {
+  const { tv } = useLab();
+  return tv ? <Suspense fallback={null}><TvApp /></Suspense> : <Desk />;
+}
+
+function useMedia(query: string) {
+  const [on, setOn] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query), f = () => setOn(m.matches);
+    f(); m.addEventListener('change', f);
+    return () => m.removeEventListener('change', f);
+  }, [query]);
+  return on;
+}
+
+/** Tampilan laptop, tablet, dan HP. */
+function Desk() {
+  const lab = useLab();
+  const { tab, setTab, input, setInput, sim, selected, select, bench, tour, goTour, canTv, setTv } = lab;
+  const wide = useMedia('(min-width: 1001px)'), touch = useMedia('(pointer: coarse)');
+  const seen = useRef(false);
+  if (tab === 'sim') seen.current = true; // panggung baru dipasang saat pertama dibuka, lalu dipertahankan
+  const story = useMemo(() => describe(sim), [sim]);
+  const inset = useMemo<Inset>(() => ({ left: wide && tour !== null && !bench ? 0.3 : 0, right: 0, top: wide ? 0.07 : 0.08, bottom: wide && bench ? 0.31 : 0 }), [wide, tour, bench]);
 
   return (
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <div className="brand-badge">💡</div>
+          <div className="brand-badge"><Icon name="headlamp" /></div>
           <div>
             <h1>Kelistrikan Headlamp Avanza 1.5 G 2019</h1>
-            <p>Media pembelajaran interaktif · Teknik Kendaraan Ringan (SMK)</p>
+            <p>Media pembelajaran interaktif Teknik Kendaraan Ringan (SMK)</p>
           </div>
         </div>
         <nav className="tabs" aria-label="Navigasi utama">
           {TABS.map((t) => (
-            <button key={t.id} className={tab === t.id ? 'tab active' : 'tab'} onClick={() => setTab(t.id)}>
-              <span aria-hidden>{t.icon}</span> {t.label}
+            <button key={t.id} type="button" className={tab === t.id ? 'tab active' : 'tab'} aria-current={tab === t.id ? 'page' : undefined} onClick={() => setTab(t.id)}>
+              <Icon name={t.id} /> {t.label}
             </button>
           ))}
+          {canTv && <button type="button" className="tab tab-tv" onClick={() => setTv(true)} title="Tulisan besar dan kendali remote untuk layar kelas"><Icon name="tv" /> Mode TV</button>}
         </nav>
       </header>
 
-      {tab === 'sim' && (
-        <main className="layout-sim">
+      {seen.current && (
+        <main className="layout-sim" hidden={tab !== 'sim'}>
           <section className="stage">
-            <div className="stage-3d">
-              <ErrorBoundary fallback={<div className="stage-fallback">Tampilan 3D gagal dimuat di perangkat ini. Gunakan tab "Diagram Rangkaian".</div>}>
-                <Suspense fallback={<div className="stage-fallback">Memuat model 3D…</div>}>
-                  <CircuitScene
-                    sim={sim}
-                    selected={selected}
-                    onSelect={setSelected}
-                    showLabels={view.showLabels}
-                    showFlow={view.showFlow}
-                    xray={view.xray}
-                    highlightFaults={view.highlightFaults}
-                  />
-                </Suspense>
-              </ErrorBoundary>
-              <div className="stage-toolbar">
-                <Toggle label="Label" on={view.showLabels} set={(v) => setView({ ...view, showLabels: v })} />
-                <Toggle label="Animasi arus" on={view.showFlow} set={(v) => setView({ ...view, showFlow: v })} />
-                <Toggle label="X-ray" on={view.xray} set={(v) => setView({ ...view, xray: v })} />
-                <Toggle label="Tandai rusak" on={view.highlightFaults} set={(v) => setView({ ...view, highlightFaults: v })} />
+            <div className={tour !== null && !bench ? 'stage-main touring' : 'stage-main'}>
+              <div className="stage-3d">
+                <StageView active={tab === 'sim'} inset={inset} />
+                {bench ? <BenchHead /> : <ViewPicker />}
+                {!bench && tour === null && <div className="stage-hint">{touch ? 'Geser satu jari untuk memutar, cubit untuk zoom, ketuk komponen' : 'Seret untuk memutar, gulir untuk zoom, klik komponen'}</div>}
               </div>
-              <div className="stage-hint">
-                {isTouch ? 'Geser 1 jari = putar · cubit = zoom · ketuk komponen' : 'Seret untuk memutar · scroll untuk zoom · klik komponen untuk penjelasan'}
+              {bench ? <BenchBar /> : <LayerPicker />}
+              {!bench && <TourCard />}
+            </div>
+            <div className="story" data-tone={story.tone} aria-live="polite">
+              <div className="story-text"><h2>{story.title}</h2><p>{story.text}</p></div>
+              <div className="story-act">
+                {tour === null && <button type="button" className="primary" onClick={() => goTour(0)}><Icon name="tour" /> Mulai tur arus</button>}
+                <CopyLink />
               </div>
-              {selected && (
-                <button className="read-more" onClick={() => document.getElementById('info-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
-                  📖 Baca penjelasan: {COMPONENTS[selected].name} ↓
-                </button>
-              )}
             </div>
             <StatusBar sim={sim} />
+            {selected && <button type="button" className="read-more" onClick={() => document.getElementById('info-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Baca penjelasan {COMPONENTS[selected].name} <Icon name="down" /></button>}
           </section>
           <aside className="sidebar">
             <ControlPanel input={input} setInput={setInput} sim={sim} />
-            <Multimeter sim={sim} onLocate={setSelected} />
-            <InfoPanel id={selected} sim={sim} onClose={() => setSelected(null)} onSelect={setSelected} />
+            <InfoPanel id={selected} sim={sim} onClose={() => select(null)} onSelect={select} />
+            <Multimeter sim={sim} onLocate={select} />
           </aside>
         </main>
       )}
@@ -121,17 +102,17 @@ export default function App() {
       {tab === 'diagram' && (
         <main className="layout-diagram">
           <section className="card diagram-card">
-            <Schematic sim={sim} selected={selected} onSelect={setSelected} />
+            <Schematic sim={sim} selected={selected} onSelect={select} />
+            <div className="story" data-tone={story.tone}><div className="story-text"><h2>{story.title}</h2><p>{story.text}</p></div></div>
             <StatusBar sim={sim} />
           </section>
           <aside className="sidebar">
             <ControlPanel input={input} setInput={setInput} sim={sim} />
-            <Multimeter sim={sim} onLocate={setSelected} />
-            <InfoPanel id={selected} sim={sim} onClose={() => setSelected(null)} onSelect={setSelected} />
+            <InfoPanel id={selected} sim={sim} onClose={() => select(null)} onSelect={select} inline />
+            <Multimeter sim={sim} onLocate={select} />
           </aside>
         </main>
       )}
-
       {tab === 'lab' && <DiagnosisLab />}
       {tab === 'materi' && <Lessons />}
       {tab === 'kuis' && <Quiz />}
@@ -141,13 +122,5 @@ export default function App() {
         Model rangkaian disederhanakan untuk pembelajaran. Untuk pekerjaan nyata gunakan buku pedoman reparasi &amp; EWD resmi Toyota sesuai nomor rangka.
       </footer>
     </div>
-  );
-}
-
-function Toggle({ label, on, set }: { label: string; on: boolean; set: (v: boolean) => void }) {
-  return (
-    <button className={on ? 'chip on' : 'chip'} onClick={() => set(!on)} aria-pressed={on}>
-      {label}
-    </button>
   );
 }

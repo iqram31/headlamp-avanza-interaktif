@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import type { DimmerPos, FaultId, LightSwitchPos, SimInput, SimOutput } from '../sim/types';
 import { FAULTS } from '../sim/engine';
+import { num } from '../sim/describe';
+import { Icon } from './icons';
 
 interface Props {
   input: SimInput;
@@ -31,7 +33,7 @@ export function ControlPanel({ input, setInput, sim, hideFaults }: Props) {
 
   return (
     <div className="card">
-      <h2 className="card-title">🎛️ Panel Kendali</h2>
+      <h2 className="card-title"><Icon name="switch" /> Panel Kendali</h2>
 
       <div className="ctrl-group">
         <div className="ctrl-label">Sakelar lampu (ujung tuas diputar)</div>
@@ -70,8 +72,8 @@ export function ControlPanel({ input, setInput, sim, hideFaults }: Props) {
 
       <div className="ctrl-group">
         <div className="ctrl-label">
-          Tegangan aki tanpa beban: <b>{input.batteryVoltage.toFixed(1)} V</b>
-          <span className="muted"> · berbeban {sim.batteryLoaded.toFixed(2)} V</span>
+          Tegangan aki tanpa beban: <b>{num(input.batteryVoltage)} V</b>
+          <span className="muted"> · berbeban {num(sim.batteryLoaded, 2)} V</span>
         </div>
         <input
           type="range"
@@ -83,16 +85,16 @@ export function ControlPanel({ input, setInput, sim, hideFaults }: Props) {
           aria-label="Tegangan aki"
         />
         <div className="preset-row">
-          <button className="mini" onClick={() => setInput((p) => ({ ...p, batteryVoltage: 12.6 }))}>Mesin mati (12,6 V)</button>
-          <button className="mini" onClick={() => setInput((p) => ({ ...p, batteryVoltage: 14.2 }))}>Mesin hidup (14,2 V)</button>
-          <button className="mini" onClick={() => setInput((p) => ({ ...p, batteryVoltage: 11.0 }))}>Aki tekor (11 V)</button>
+          <button className={input.batteryVoltage === 12.6 ? 'mini on' : 'mini'} onClick={() => setInput((p) => ({ ...p, batteryVoltage: 12.6 }))}>Mesin mati (12,6 V)</button>
+          <button className={input.batteryVoltage === 14.2 ? 'mini on' : 'mini'} onClick={() => setInput((p) => ({ ...p, batteryVoltage: 14.2 }))}>Mesin hidup (14,2 V)</button>
+          <button className={input.batteryVoltage === 11 ? 'mini on' : 'mini'} onClick={() => setInput((p) => ({ ...p, batteryVoltage: 11.0 }))}>Aki tekor (11 V)</button>
         </div>
       </div>
 
       {!hideFaults && (
         <details className="ctrl-group faults">
           <summary>
-            ⚠️ Simulasi kerusakan {input.faults.length > 0 && <span className="badge">{input.faults.length} aktif</span>}
+            <Icon name="fault" /> Simulasi kerusakan {input.faults.length > 0 && <span className="badge">{input.faults.length} aktif</span>}
           </summary>
           <p className="muted small">Aktifkan satu gangguan, amati gejalanya, lalu lacak dengan multimeter. Bisa dikombinasikan.</p>
           <ul className="fault-list">

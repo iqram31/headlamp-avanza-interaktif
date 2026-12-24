@@ -4,11 +4,38 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kelistrikan Headlamp Avanza 1.5 G 2019 — Media Pembelajaran SMK</title>
+    <meta name="theme-color" content="#0b1119" />
+    <title>Kelistrikan Headlamp Avanza 1.5 G 2019: Media Pembelajaran SMK</title>
     <meta name="description" content="Simulasi 3D interaktif rangkaian kelistrikan headlamp LED Toyota Avanza 1.5 G 2019 untuk siswa SMK TKR." />
+    <script>
+      /* Pelengkap untuk peramban TV lama (Chromium 68 ke atas). Peramban baru sudah punya semuanya, jadi baris ini dilewati. */
+      (function (w) {
+        if (typeof globalThis === 'undefined') w.globalThis = w;
+        function add(o, k, f) { if (!o[k]) Object.defineProperty(o, k, { value: f, writable: true, configurable: true }); }
+        function at(i) { i = Math.trunc(i) || 0; return this[i < 0 ? this.length + i : i]; }
+        add(Array.prototype, 'at', at); add(String.prototype, 'at', at); add(Object.getPrototypeOf(Int8Array.prototype), 'at', at);
+        add(Array.prototype, 'flat', function (d) {
+          d = d === undefined ? 1 : d;
+          return this.reduce(function (a, v) { return a.concat(Array.isArray(v) && d > 0 ? v.flat(d - 1) : [v]); }, []);
+        });
+        add(Array.prototype, 'flatMap', function (f, t) { return this.map(f, t).flat(); });
+        add(Object, 'fromEntries', function (it) { var o = {}; Array.from(it).forEach(function (p) { o[p[0]] = p[1]; }); return o; });
+        add(Object, 'hasOwn', function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); });
+        add(String.prototype, 'replaceAll', function (a, b) { return a instanceof RegExp ? this.replace(a, b) : this.split(a).join(b); });
+        add(Promise, 'allSettled', function (list) {
+          return Promise.all(Array.from(list).map(function (p) {
+            return Promise.resolve(p).then(function (v) { return { status: 'fulfilled', value: v }; }, function (e) { return { status: 'rejected', reason: e }; });
+          }));
+        });
+        add(w, 'queueMicrotask', function (f) { Promise.resolve().then(f).catch(function (e) { setTimeout(function () { throw e; }); }); });
+        add(w, 'WeakRef', function (v) { this.deref = function () { return v; }; });
+        add(w, 'FinalizationRegistry', function () { this.register = this.unregister = function () {}; });
+      })(window);
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Halaman ini membutuhkan JavaScript. Aktifkan JavaScript di peramban Anda lalu muat ulang.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

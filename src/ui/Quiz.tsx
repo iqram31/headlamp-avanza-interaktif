@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { QUIZ } from '../content/lessons';
+import { Icon } from './icons';
 
 export function Quiz() {
   const [answers, setAnswers] = useState<(number | null)[]>(() => QUIZ.map(() => null));
@@ -10,7 +11,7 @@ export function Quiz() {
   return (
     <main className="page">
       <div className="card quiz">
-        <h2 className="card-title">✅ Kuis Pemahaman</h2>
+        <h2 className="card-title"><Icon name="kuis" /> Kuis Pemahaman</h2>
         <p className="muted">{QUIZ.length} soal pilihan ganda. Jawab semua, lalu periksa jawaban untuk melihat pembahasan.</p>
         {QUIZ.map((q, i) => (
           <fieldset key={i} className="q">
@@ -34,7 +35,7 @@ export function Quiz() {
                 </label>
               );
             })}
-            {checked && <div className="note">📖 {q.explain}</div>}
+            {checked && <div className="note"><Icon name="bulb" /> <span>{q.explain}</span></div>}
           </fieldset>
         ))}
         {!checked ? (
@@ -46,7 +47,7 @@ export function Quiz() {
             <div className="big-score">
               {score}/{QUIZ.length}
             </div>
-            <p>{score === QUIZ.length ? 'Sempurna! 🎉' : score >= QUIZ.length * 0.75 ? 'Bagus! Pelajari pembahasan soal yang salah.' : 'Ulangi materi dan simulasi, lalu coba lagi.'}</p>
+            <p>{score === QUIZ.length ? 'Semua benar.' : score >= QUIZ.length * 0.75 ? 'Hampir sempurna. Pelajari pembahasan soal yang salah.' : 'Ulangi materi dan simulasi, lalu coba lagi.'}</p>
             <button
               className="mini"
               onClick={() => {
