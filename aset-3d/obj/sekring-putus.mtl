@@ -1,0 +1,48 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl fuseRed
+Kd 0.8784 0.1216 0.149
+Ks 0.3 0.3 0.3
+Ns 672
+d 0.62
+illum 2
+Pr 0.18
+Pm 0
+
+newmtl tin
+Kd 0.7882 0.8039 0.8196
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl fuseWire
+Kd 0.7608 0.7765 0.7922
+Ks 0.7 0.7 0.7
+Ns 563
+d 1
+illum 2
+Pr 0.25
+Pm 1
+
+newmtl soot
+Kd 0.0392 0.0314 0.0235
+Ks 0.3 0.3 0.3
+Ns 0
+d 0.72
+illum 2
+Pr 1
+Pm 0
+
+newmtl labelTen
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelTen.png
+map_d tekstur/labelTen_alpha.png

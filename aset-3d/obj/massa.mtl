@@ -1,0 +1,46 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl bayPaint
+Kd 0.3373 0.3608 0.3882
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0.35
+
+newmtl bareSteel
+Kd 0.7255 0.7412 0.7569
+Ks 0.7 0.7 0.7
+Ns 303
+d 1
+illum 2
+Pr 0.45
+Pm 1
+
+newmtl tin
+Kd 0.7882 0.8039 0.8196
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl wireBlack
+Kd 0.0784 0.0824 0.0863
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+
+newmtl boltZinc
+Kd 0.7765 0.7177 0.4667
+Ks 0.7 0.7 0.7
+Ns 410
+d 1
+illum 2
+Pr 0.36
+Pm 1

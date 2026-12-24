@@ -1,0 +1,76 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl dashPlastic
+Kd 0.1216 0.1294 0.1412
+Ks 0.3 0.3 0.3
+Ns 102
+d 1
+illum 2
+Pr 0.68
+Pm 0
+
+newmtl blackPlastic
+Kd 0.0902 0.098 0.1098
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl grayPlastic
+Kd 0.4275 0.4549 0.4824
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl chromeDark
+Kd 0.4941 0.5216 0.549
+Ks 0.7 0.7 0.7
+Ns 608
+d 1
+illum 2
+Pr 0.22
+Pm 1
+
+newmtl meterFace
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+map_Kd tekstur/meterFace.png
+
+newmtl needle
+Kd 1 0.3529 0.1647
+Ks 0.3 0.3 0.3
+Ns 360
+d 1
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl hiIcon
+Kd 0.0784 0.1961 0.3098
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/hiIcon.png
+map_d tekstur/hiIcon_alpha.png
+
+newmtl clearPlastic
+Kd 0.9098 0.9451 0.9608
+Ks 0.3 0.3 0.3
+Ns 922
+d 0.2
+illum 2
+Pr 0.04
+Pm 0

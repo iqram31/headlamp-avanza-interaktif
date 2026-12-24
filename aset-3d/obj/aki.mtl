@@ -1,0 +1,137 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl batCase
+Kd 0.8745 0.902 0.902
+Ks 0.3 0.3 0.3
+Ns 608
+d 0.2
+illum 2
+Pr 0.22
+Pm 0
+
+newmtl batLid
+Kd 0.1059 0.1177 0.1333
+Ks 0.3 0.3 0.3
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0
+
+newmtl batCap
+Kd 0.7804 0.6392 0.0706
+Ks 0.3 0.3 0.3
+Ns 303
+d 1
+illum 2
+Pr 0.45
+Pm 0
+
+newmtl batEye
+Kd 0.1451 0.7529 0.4157
+Ks 0.3 0.3 0.3
+Ns 722
+d 1
+illum 2
+Pr 0.15
+Pm 0
+
+newmtl lead
+Kd 0.549 0.5686 0.5882
+Ks 0.7 0.7 0.7
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0.8
+
+newmtl brass
+Kd 0.8431 0.6824 0.3333
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl steel
+Kd 0.6039 0.6275 0.651
+Ks 0.7 0.7 0.7
+Ns 436
+d 1
+illum 2
+Pr 0.34
+Pm 1
+
+newmtl redPlastic
+Kd 0.702 0.0863 0.1059
+Ks 0.3 0.3 0.3
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0
+
+newmtl blackPlastic
+Kd 0.0902 0.098 0.1098
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl plateP
+Kd 0.3569 0.2039 0.149
+Ks 0.3 0.3 0.3
+Ns 23
+d 1
+illum 2
+Pr 0.85
+Pm 0.05
+
+newmtl plateN
+Kd 0.498 0.5255 0.549
+Ks 0.3 0.3 0.3
+Ns 90
+d 1
+illum 2
+Pr 0.7
+Pm 0.35
+
+newmtl separator
+Kd 0.8353 0.8275 0.7765
+Ks 0.3 0.3 0.3
+Ns 40
+d 1
+illum 2
+Pr 0.8
+Pm 0
+
+newmtl batWall
+Kd 0.851 0.8667 0.851
+Ks 0.3 0.3 0.3
+Ns 360
+d 0.22
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl acid
+Kd 0.6235 0.8275 0.902
+Ks 0.3 0.3 0.3
+Ns 903
+d 0.28
+illum 2
+Pr 0.05
+Pm 0
+
+newmtl labelBattery
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 384
+d 1
+illum 2
+Pr 0.38
+Pm 0
+map_Kd tekstur/labelBattery.png

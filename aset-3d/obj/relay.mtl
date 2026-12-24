@@ -1,0 +1,104 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl relayCover
+Kd 0.1255 0.149 0.1726
+Ks 0.3 0.3 0.3
+Ns 706
+d 0.5
+illum 2
+Pr 0.16
+Pm 0
+
+newmtl blackPlastic
+Kd 0.0902 0.098 0.1098
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl tin
+Kd 0.7882 0.8039 0.8196
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl steel
+Kd 0.6039 0.6275 0.651
+Ks 0.7 0.7 0.7
+Ns 436
+d 1
+illum 2
+Pr 0.34
+Pm 1
+
+newmtl nylon
+Kd 0.851 0.8353 0.7843
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl copperWire
+Kd 0.7098 0.3294 0.1216
+Ks 0.7 0.7 0.7
+Ns 462
+d 1
+illum 2
+Pr 0.32
+Pm 0.9
+
+newmtl steelBlue
+Kd 0.6627 0.7137 0.7686
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl brass
+Kd 0.8431 0.6824 0.3333
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl contact
+Kd 0.9098 0.8941 0.8549
+Ks 0.7 0.7 0.7
+Ns 640
+d 1
+illum 2
+Pr 0.2
+Pm 1
+
+newmtl labelRelay
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelRelay.png
+map_d tekstur/labelRelay_alpha.png
+
+newmtl relayTopHEAD
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/relayTopHEAD.png
+map_d tekstur/relayTopHEAD_alpha.png

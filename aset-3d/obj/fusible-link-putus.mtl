@@ -1,0 +1,48 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl flBody
+Kd 0.1647 0.5255 0.6706
+Ks 0.3 0.3 0.3
+Ns 640
+d 0.5
+illum 2
+Pr 0.2
+Pm 0
+
+newmtl clearPlastic
+Kd 0.9098 0.9451 0.9608
+Ks 0.3 0.3 0.3
+Ns 922
+d 0.2
+illum 2
+Pr 0.04
+Pm 0
+
+newmtl copper
+Kd 0.7843 0.4549 0.2275
+Ks 0.7 0.7 0.7
+Ns 490
+d 1
+illum 2
+Pr 0.3
+Pm 1
+
+newmtl soot
+Kd 0.0392 0.0314 0.0235
+Ks 0.3 0.3 0.3
+Ns 0
+d 0.72
+illum 2
+Pr 1
+Pm 0
+
+newmtl labelMain
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelMain.png
+map_d tekstur/labelMain_alpha.png

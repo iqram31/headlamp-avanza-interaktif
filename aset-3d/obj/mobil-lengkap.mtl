@@ -1,0 +1,988 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl paint
+Kd 0.6824 0.7059 0.7294
+Ks 0.7 0.7 0.7
+Ns 410
+d 1
+illum 2
+Pr 0.36
+Pm 0.72
+Pc 1
+Pcr 0.04
+
+newmtl edge
+Kd 0.5451 0.5686 0.5922
+Ks 0.7 0.7 0.7
+Ns 303
+d 1
+illum 2
+Pr 0.45
+Pm 0.6
+
+newmtl hoodInner
+Kd 0.4588 0.4824 0.5059
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0.4
+
+newmtl chrome
+Kd 0.9451 0.9529 0.9608
+Ks 0.7 0.7 0.7
+Ns 828
+d 1
+illum 2
+Pr 0.09
+Pm 1
+
+newmtl glass
+Kd 0.051 0.0784 0.0941
+Ks 0.3 0.3 0.3
+Ns 941
+d 0.42
+illum 2
+Pr 0.03
+Pm 0
+
+newmtl frit
+Kd 0.0157 0.0196 0.0235
+Ks 0.3 0.3 0.3
+Ns 90
+d 1
+illum 2
+Pr 0.7
+Pm 0
+
+newmtl sash
+Kd 0.0392 0.0431 0.0471
+Ks 0.3 0.3 0.3
+Ns 462
+d 1
+illum 2
+Pr 0.32
+Pm 0.1
+
+newmtl plastic
+Kd 0.0784 0.0863 0.0941
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+
+newmtl tailLamp
+Kd 0.5569 0.0392 0.0627
+Ks 0.3 0.3 0.3
+Ns 774
+d 1
+illum 2
+Pr 0.12
+Pm 0.1
+Pc 1
+Pcr 0.03
+
+newmtl gloss
+Kd 0.0314 0.0353 0.0392
+Ks 0.3 0.3 0.3
+Ns 706
+d 1
+illum 2
+Pr 0.16
+Pm 0.1
+
+newmtl chromeDark
+Kd 0.4941 0.5216 0.549
+Ks 0.7 0.7 0.7
+Ns 608
+d 1
+illum 2
+Pr 0.22
+Pm 1
+
+newmtl void
+Kd 0.0196 0.0235 0.0275
+Ks 0.3 0.3 0.3
+Ns 3
+d 1
+illum 2
+Pr 0.95
+Pm 0
+
+newmtl plate
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0
+map_Kd tekstur/plate.png
+
+newmtl reflector
+Kd 0.9137 0.9294 0.9412
+Ks 0.7 0.7 0.7
+Ns 740
+d 1
+illum 2
+Pr 0.14
+Pm 1
+
+newmtl bulb
+Kd 1 0.9686 0.902
+Ks 0.3 0.3 0.3
+Ns 640
+d 1
+illum 2
+Pr 0.2
+Pm 0
+
+newmtl lens
+Kd 0.8745 0.9137 0.9333
+Ks 0.3 0.3 0.3
+Ns 960
+d 0.16
+illum 2
+Pr 0.02
+Pm 0
+
+newmtl mirror
+Kd 0.8039 0.8392 0.8667
+Ks 0.7 0.7 0.7
+Ns 941
+d 1
+illum 2
+Pr 0.03
+Pm 1
+
+newmtl amber
+Kd 0.7608 0.349 0.0471
+Ks 0.3 0.3 0.3
+Ns 640
+d 1
+illum 2
+Pr 0.2
+Pm 0
+
+newmtl rubber
+Kd 0.051 0.0549 0.0588
+Ks 0.3 0.3 0.3
+Ns 32
+d 1
+illum 2
+Pr 0.82
+Pm 0
+
+newmtl felt
+Kd 0.0431 0.0471 0.051
+Ks 0.3 0.3 0.3
+Ns 3
+d 1
+illum 2
+Pr 0.95
+Pm 0
+
+newmtl steel
+Kd 0.6039 0.6275 0.651
+Ks 0.7 0.7 0.7
+Ns 436
+d 1
+illum 2
+Pr 0.34
+Pm 1
+
+newmtl bayPaint
+Kd 0.3373 0.3608 0.3882
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0.35
+
+newmtl alu
+Kd 0.7647 0.7843 0.8039
+Ks 0.7 0.7 0.7
+Ns 384
+d 1
+illum 2
+Pr 0.38
+Pm 0.9
+
+newmtl fins
+Kd 0.0824 0.0902 0.102
+Ks 0.3 0.3 0.3
+Ns 63
+d 1
+illum 2
+Pr 0.75
+Pm 0.4
+
+newmtl cast
+Kd 0.3529 0.3726 0.3922
+Ks 0.7 0.7 0.7
+Ns 144
+d 1
+illum 2
+Pr 0.62
+Pm 0.7
+
+newmtl coverPlastic
+Kd 0.1059 0.1137 0.1255
+Ks 0.3 0.3 0.3
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0
+
+newmtl amberCap
+Kd 0.851 0.6039 0.1098
+Ks 0.3 0.3 0.3
+Ns 303
+d 1
+illum 2
+Pr 0.45
+Pm 0
+
+newmtl milky
+Kd 0.851 0.8627 0.8235
+Ks 0.3 0.3 0.3
+Ns 303
+d 0.9
+illum 2
+Pr 0.45
+Pm 0
+
+newmtl blueCap
+Kd 0.1098 0.3726 0.6824
+Ks 0.3 0.3 0.3
+Ns 303
+d 1
+illum 2
+Pr 0.45
+Pm 0
+
+newmtl dash
+Kd 0.102 0.1059 0.1177
+Ks 0.3 0.3 0.3
+Ns 48
+d 1
+illum 2
+Pr 0.78
+Pm 0
+
+newmtl dashTrim
+Kd 0.5451 0.5647 0.5922
+Ks 0.7 0.7 0.7
+Ns 384
+d 1
+illum 2
+Pr 0.38
+Pm 0.75
+
+newmtl screen
+Kd 0.0392 0.0588 0.0863
+Ks 0.3 0.3 0.3
+Ns 774
+d 1
+illum 2
+Pr 0.12
+Pm 0
+
+newmtl fabric
+Kd 0.2275 0.2157 0.2
+Ks 0.3 0.3 0.3
+Ns 6
+d 1
+illum 2
+Pr 0.92
+Pm 0
+
+newmtl headliner
+Kd 0.7098 0.6902 0.651
+Ks 0.3 0.3 0.3
+Ns 3
+d 1
+illum 2
+Pr 0.95
+Pm 0
+
+newmtl leather
+Kd 0.0784 0.0824 0.0902
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl alloy
+Kd 0.7255 0.7412 0.7569
+Ks 0.7 0.7 0.7
+Ns 449
+d 1
+illum 2
+Pr 0.33
+Pm 0.85
+
+newmtl disc
+Kd 0.5529 0.5726 0.5961
+Ks 0.7 0.7 0.7
+Ns 384
+d 1
+illum 2
+Pr 0.38
+Pm 1
+
+newmtl lensEdge
+Kd 0.8118 0.851 0.8706
+Ks 0.3 0.3 0.3
+Ns 774
+d 0.35
+illum 2
+Pr 0.12
+Pm 0
+
+newmtl lampBlack
+Kd 0.0431 0.0471 0.0549
+Ks 0.3 0.3 0.3
+Ns 578
+d 1
+illum 2
+Pr 0.24
+Pm 0.2
+
+newmtl reflLo
+Kd 0.9333 0.949 0.9608
+Ks 0.7 0.7 0.7
+Ns 774
+d 1
+illum 2
+Pr 0.12
+Pm 1
+
+newmtl reflHi
+Kd 0.9333 0.949 0.9608
+Ks 0.7 0.7 0.7
+Ns 774
+d 1
+illum 2
+Pr 0.12
+Pm 1
+
+newmtl pcbWhite
+Kd 0.8431 0.8588 0.8745
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0.1
+
+newmtl ledLo
+Kd 0.9137 0.8275 0.4157
+Ks 0.3 0.3 0.3
+Ns 360
+d 1
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl ledHi
+Kd 0.9137 0.8275 0.4157
+Ks 0.3 0.3 0.3
+Ns 360
+d 1
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl guide
+Kd 0.902 0.9333 0.949
+Ks 0.3 0.3 0.3
+Ns 672
+d 0.85
+illum 2
+Pr 0.18
+Pm 0
+
+newmtl reflTurn
+Kd 0.851 0.8667 0.8784
+Ks 0.7 0.7 0.7
+Ns 608
+d 1
+illum 2
+Pr 0.22
+Pm 1
+
+newmtl housing
+Kd 0.0902 0.098 0.1098
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl nylon
+Kd 0.851 0.8353 0.7843
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl aluDark
+Kd 0.4824 0.5059 0.5294
+Ks 0.7 0.7 0.7
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0.85
+
+newmtl label
+Kd 0.9059 0.9137 0.9176
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+
+newmtl conn
+Kd 0.1647 0.1765 0.1922
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl brass
+Kd 0.8431 0.6824 0.3333
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl batCase
+Kd 0.8745 0.902 0.902
+Ks 0.3 0.3 0.3
+Ns 608
+d 0.2
+illum 2
+Pr 0.22
+Pm 0
+
+newmtl batLid
+Kd 0.1059 0.1177 0.1333
+Ks 0.3 0.3 0.3
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0
+
+newmtl batCap
+Kd 0.7804 0.6392 0.0706
+Ks 0.3 0.3 0.3
+Ns 303
+d 1
+illum 2
+Pr 0.45
+Pm 0
+
+newmtl batEye
+Kd 0.1451 0.7529 0.4157
+Ks 0.3 0.3 0.3
+Ns 722
+d 1
+illum 2
+Pr 0.15
+Pm 0
+
+newmtl lead
+Kd 0.549 0.5686 0.5882
+Ks 0.7 0.7 0.7
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0.8
+
+newmtl redPlastic
+Kd 0.702 0.0863 0.1059
+Ks 0.3 0.3 0.3
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0
+
+newmtl blackPlastic
+Kd 0.0902 0.098 0.1098
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl plateP
+Kd 0.3569 0.2039 0.149
+Ks 0.3 0.3 0.3
+Ns 23
+d 1
+illum 2
+Pr 0.85
+Pm 0.05
+
+newmtl plateN
+Kd 0.498 0.5255 0.549
+Ks 0.3 0.3 0.3
+Ns 90
+d 1
+illum 2
+Pr 0.7
+Pm 0.35
+
+newmtl separator
+Kd 0.8353 0.8275 0.7765
+Ks 0.3 0.3 0.3
+Ns 40
+d 1
+illum 2
+Pr 0.8
+Pm 0
+
+newmtl batWall
+Kd 0.851 0.8667 0.851
+Ks 0.3 0.3 0.3
+Ns 360
+d 0.22
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl acid
+Kd 0.6235 0.8275 0.902
+Ks 0.3 0.3 0.3
+Ns 903
+d 0.28
+illum 2
+Pr 0.05
+Pm 0
+
+newmtl labelBattery
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 384
+d 1
+illum 2
+Pr 0.38
+Pm 0
+map_Kd tekstur/labelBattery.png
+
+newmtl flBody
+Kd 0.1647 0.5255 0.6706
+Ks 0.3 0.3 0.3
+Ns 640
+d 0.5
+illum 2
+Pr 0.2
+Pm 0
+
+newmtl clearPlastic
+Kd 0.9098 0.9451 0.9608
+Ks 0.3 0.3 0.3
+Ns 922
+d 0.2
+illum 2
+Pr 0.04
+Pm 0
+
+newmtl copper
+Kd 0.7843 0.4549 0.2275
+Ks 0.7 0.7 0.7
+Ns 490
+d 1
+illum 2
+Pr 0.3
+Pm 1
+
+newmtl labelMain
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelMain.png
+map_d tekstur/labelMain_alpha.png
+
+newmtl fuseRed
+Kd 0.8784 0.1216 0.149
+Ks 0.3 0.3 0.3
+Ns 672
+d 0.62
+illum 2
+Pr 0.18
+Pm 0
+
+newmtl tin
+Kd 0.7882 0.8039 0.8196
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl fuseWire
+Kd 0.7608 0.7765 0.7922
+Ks 0.7 0.7 0.7
+Ns 563
+d 1
+illum 2
+Pr 0.25
+Pm 1
+
+newmtl labelTen
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelTen.png
+map_d tekstur/labelTen_alpha.png
+
+newmtl relayCover
+Kd 0.1255 0.149 0.1726
+Ks 0.3 0.3 0.3
+Ns 706
+d 0.5
+illum 2
+Pr 0.16
+Pm 0
+
+newmtl copperWire
+Kd 0.7098 0.3294 0.1216
+Ks 0.7 0.7 0.7
+Ns 462
+d 1
+illum 2
+Pr 0.32
+Pm 0.9
+
+newmtl steelBlue
+Kd 0.6627 0.7137 0.7686
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl contact
+Kd 0.9098 0.8941 0.8549
+Ks 0.7 0.7 0.7
+Ns 640
+d 1
+illum 2
+Pr 0.2
+Pm 1
+
+newmtl labelRelay
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelRelay.png
+map_d tekstur/labelRelay_alpha.png
+
+newmtl relayTopHEAD
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/relayTopHEAD.png
+map_d tekstur/relayTopHEAD_alpha.png
+
+newmtl relayTopTAIL
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/relayTopTAIL.png
+map_d tekstur/relayTopTAIL_alpha.png
+
+newmtl dashPlastic
+Kd 0.1216 0.1294 0.1412
+Ks 0.3 0.3 0.3
+Ns 102
+d 1
+illum 2
+Pr 0.68
+Pm 0
+
+newmtl grayPlastic
+Kd 0.4275 0.4549 0.4824
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl labelStalk
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelStalk.png
+map_d tekstur/labelStalk_alpha.png
+
+newmtl knobPlastic
+Kd 0.1412 0.1529 0.1686
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl white
+Kd 0.9569 0.9647 0.9725
+Ks 0.3 0.3 0.3
+Ns 360
+d 1
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl labelKnob
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/labelKnob.png
+map_d tekstur/labelKnob_alpha.png
+
+newmtl meterFace
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+map_Kd tekstur/meterFace.png
+
+newmtl needle
+Kd 1 0.3529 0.1647
+Ks 0.3 0.3 0.3
+Ns 360
+d 1
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl hiIcon
+Kd 0.0784 0.1961 0.3098
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+map_Kd tekstur/hiIcon.png
+map_d tekstur/hiIcon_alpha.png
+
+newmtl bareSteel
+Kd 0.7255 0.7412 0.7569
+Ks 0.7 0.7 0.7
+Ns 303
+d 1
+illum 2
+Pr 0.45
+Pm 1
+
+newmtl wireBlack
+Kd 0.0784 0.0824 0.0863
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+
+newmtl boltZinc
+Kd 0.7765 0.7177 0.4667
+Ks 0.7 0.7 0.7
+Ns 410
+d 1
+illum 2
+Pr 0.36
+Pm 1
+
+newmtl deck
+Kd 0.1882 0.2078 0.2314
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+
+newmtl fuseBlue
+Kd 0.1216 0.3843 0.7882
+Ks 0.3 0.3 0.3
+Ns 563
+d 1
+illum 2
+Pr 0.25
+Pm 0
+
+newmtl fuseYellow
+Kd 0.851 0.6627 0.0588
+Ks 0.3 0.3 0.3
+Ns 563
+d 1
+illum 2
+Pr 0.25
+Pm 0
+
+newmtl fuseBrown
+Kd 0.4784 0.2902 0.1333
+Ks 0.3 0.3 0.3
+Ns 563
+d 1
+illum 2
+Pr 0.25
+Pm 0
+
+newmtl fuseGreen
+Kd 0.1216 0.6039 0.302
+Ks 0.3 0.3 0.3
+Ns 563
+d 1
+illum 2
+Pr 0.25
+Pm 0
+
+newmtl labelLid
+Kd 1 1 1
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+map_Kd tekstur/labelLid.png
+
+newmtl connGray
+Kd 0.3608 0.4 0.4392
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl sealRubber
+Kd 0.7059 0.3529 0.102
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+
+newmtl kabel_power
+Kd 0.898 0.2235 0.2078
+Ks 0.3 0.3 0.3
+Ns 292
+d 1
+illum 2
+Pr 0.46
+Pm 0
+
+newmtl kabel_ground
+Kd 0.6196 0.6196 0.6196
+Ks 0.3 0.3 0.3
+Ns 292
+d 1
+illum 2
+Pr 0.46
+Pm 0
+
+newmtl kabel_control
+Kd 0.9843 0.549 0
+Ks 0.3 0.3 0.3
+Ns 292
+d 1
+illum 2
+Pr 0.46
+Pm 0
+
+newmtl kabel_low
+Kd 0.9922 0.8471 0.2078
+Ks 0.3 0.3 0.3
+Ns 292
+d 1
+illum 2
+Pr 0.46
+Pm 0
+
+newmtl kabel_high
+Kd 0.2588 0.6471 0.9608
+Ks 0.3 0.3 0.3
+Ns 292
+d 1
+illum 2
+Pr 0.46
+Pm 0
+
+newmtl kabel_indicator
+Kd 0.6706 0.2784 0.7373
+Ks 0.3 0.3 0.3
+Ns 292
+d 1
+illum 2
+Pr 0.46
+Pm 0
+
+newmtl kabel_tail
+Kd 0.4 0.7333 0.4157
+Ks 0.3 0.3 0.3
+Ns 292
+d 1
+illum 2
+Pr 0.46
+Pm 0

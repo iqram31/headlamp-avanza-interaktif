@@ -1,0 +1,208 @@
+# Warna memakai nilai sRGB; Pr/Pm/Pc adalah kekasaran, logam, dan lapisan bening (PBR)
+
+newmtl lens
+Kd 0.8745 0.9137 0.9333
+Ks 0.3 0.3 0.3
+Ns 960
+d 0.16
+illum 2
+Pr 0.02
+Pm 0
+
+newmtl lensEdge
+Kd 0.8118 0.851 0.8706
+Ks 0.3 0.3 0.3
+Ns 774
+d 0.35
+illum 2
+Pr 0.12
+Pm 0
+
+newmtl lampBlack
+Kd 0.0431 0.0471 0.0549
+Ks 0.3 0.3 0.3
+Ns 578
+d 1
+illum 2
+Pr 0.24
+Pm 0.2
+
+newmtl chrome
+Kd 0.9451 0.9529 0.9608
+Ks 0.7 0.7 0.7
+Ns 828
+d 1
+illum 2
+Pr 0.09
+Pm 1
+
+newmtl chromeDark
+Kd 0.4941 0.5216 0.549
+Ks 0.7 0.7 0.7
+Ns 608
+d 1
+illum 2
+Pr 0.22
+Pm 1
+
+newmtl reflLo
+Kd 0.9333 0.949 0.9608
+Ks 0.7 0.7 0.7
+Ns 774
+d 1
+illum 2
+Pr 0.12
+Pm 1
+
+newmtl reflHi
+Kd 0.9333 0.949 0.9608
+Ks 0.7 0.7 0.7
+Ns 774
+d 1
+illum 2
+Pr 0.12
+Pm 1
+
+newmtl pcbWhite
+Kd 0.8431 0.8588 0.8745
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0.1
+
+newmtl ledLo
+Kd 0.9137 0.8275 0.4157
+Ks 0.3 0.3 0.3
+Ns 360
+d 1
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl ledHi
+Kd 0.9137 0.8275 0.4157
+Ks 0.3 0.3 0.3
+Ns 360
+d 1
+illum 2
+Pr 0.4
+Pm 0
+
+newmtl guide
+Kd 0.902 0.9333 0.949
+Ks 0.3 0.3 0.3
+Ns 672
+d 0.85
+illum 2
+Pr 0.18
+Pm 0
+
+newmtl reflTurn
+Kd 0.851 0.8667 0.8784
+Ks 0.7 0.7 0.7
+Ns 608
+d 1
+illum 2
+Pr 0.22
+Pm 1
+
+newmtl housing
+Kd 0.0902 0.098 0.1098
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl steel
+Kd 0.6039 0.6275 0.651
+Ks 0.7 0.7 0.7
+Ns 436
+d 1
+illum 2
+Pr 0.34
+Pm 1
+
+newmtl nylon
+Kd 0.851 0.8353 0.7843
+Ks 0.3 0.3 0.3
+Ns 202
+d 1
+illum 2
+Pr 0.55
+Pm 0
+
+newmtl alu
+Kd 0.7647 0.7843 0.8039
+Ks 0.7 0.7 0.7
+Ns 384
+d 1
+illum 2
+Pr 0.38
+Pm 0.9
+
+newmtl aluDark
+Kd 0.4824 0.5059 0.5294
+Ks 0.7 0.7 0.7
+Ns 336
+d 1
+illum 2
+Pr 0.42
+Pm 0.85
+
+newmtl label
+Kd 0.9059 0.9137 0.9176
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
+
+newmtl rubber
+Kd 0.051 0.0549 0.0588
+Ks 0.3 0.3 0.3
+Ns 32
+d 1
+illum 2
+Pr 0.82
+Pm 0
+
+newmtl conn
+Kd 0.1647 0.1765 0.1922
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl brass
+Kd 0.8431 0.6824 0.3333
+Ks 0.7 0.7 0.7
+Ns 518
+d 1
+illum 2
+Pr 0.28
+Pm 1
+
+newmtl connGray
+Kd 0.3608 0.4 0.4392
+Ks 0.3 0.3 0.3
+Ns 250
+d 1
+illum 2
+Pr 0.5
+Pm 0
+
+newmtl sealRubber
+Kd 0.7059 0.3529 0.102
+Ks 0.3 0.3 0.3
+Ns 160
+d 1
+illum 2
+Pr 0.6
+Pm 0
